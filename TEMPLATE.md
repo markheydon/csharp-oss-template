@@ -63,7 +63,14 @@ Keep `AGENTS.md` aligned with how you actually work. Add skills under `.agents/s
 
 ## 4. Dev Container and Codespaces
 
-The default Dev Container targets .NET 10 and agent-oriented tooling pre-installed<!-- BEGIN STACK:ASPIRE --> (full template: **Aspire** CLI, Docker-in-Docker, Azure CLI)<!-- END STACK:ASPIRE --><!-- BEGIN STACK:SPECKIT --> (full template: **Spec Kit** via the `spec-kit` feature)<!-- END STACK:SPECKIT -->. Open the repo in **GitHub Codespaces** or **Dev Containers**, then run build/test from [AGENTS.md](AGENTS.md).
+The default Dev Container targets .NET 10 and agent-oriented tooling pre-installed.
+<!-- BEGIN STACK:ASPIRE -->
+The full template adds **Aspire** (CLI, Docker-in-Docker, Azure CLI).
+<!-- END STACK:ASPIRE -->
+<!-- BEGIN STACK:SPECKIT -->
+The full template adds **Spec Kit** (`spec-kit` devcontainer feature).
+<!-- END STACK:SPECKIT -->
+Open the repo in **GitHub Codespaces** or **Dev Containers**, then run build/test from [AGENTS.md](AGENTS.md).
 
 | Feature | Purpose |
 |---------|---------|
