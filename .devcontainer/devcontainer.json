@@ -2,11 +2,7 @@
   "name": "C# OSS (.NET 10)",
   "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
   "features": {
-    "ghcr.io/markheydon/devcontainer-features/aspire-cli:1": {},
-    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
     "ghcr.io/devcontainers/features/github-cli:1": {},
-    "ghcr.io/devcontainers/features/azure-cli:1": {},
-    "ghcr.io/markheydon/devcontainer-features/spec-kit:1": {},
     "ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {},
     "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {}
   },
@@ -18,9 +14,9 @@
     }
   ],
   "hostRequirements": {
-    "cpus": 4,
+    "cpus": 2,
     "memory": "8gb",
-    "storage": "32gb"
+    "storage": "16gb"
   },
   "onCreateCommand": "bash .devcontainer/setup-dotnet-dev-cert.sh && sudo apt-get update && sudo apt-get install -y libnss3-tools",
   "remoteEnv": {
@@ -29,11 +25,10 @@
     "GH_TOKEN": "${localEnv:GH_TOKEN}",
     "GH_HOST": "github.com"
   },
-  "postStartCommand": "aspire certs trust --non-interactive",
+  "postStartCommand": "dotnet dev-certs https --trust",
   "customizations": {
     "vscode": {
       "extensions": [
-        "microsoft-aspire.aspire-vscode",
         "ms-dotnettools.csdevkit"
       ]
     }

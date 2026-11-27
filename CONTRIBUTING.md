@@ -1,6 +1,6 @@
 # Contributing
 
-This repository is the **full** C# OSS template. The [basic template](https://github.com/markheydon/csharp-oss-template) is refreshed from here; see [plan/TEMPLATE_SYNC.md](plan/TEMPLATE_SYNC.md).
+Template maintenance for Aspire/Spec Kit and sync to the basic repo happens on [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) ([plan/TEMPLATE_SYNC.md](https://github.com/markheydon/csharp-oss-template-full/blob/main/plan/TEMPLATE_SYNC.md)).
 
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), and [VERSIONING.md](VERSIONING.md).
 

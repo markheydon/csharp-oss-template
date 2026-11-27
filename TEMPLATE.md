@@ -1,6 +1,6 @@
 # Template setup checklist
 
-**Full template** ([csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full)): Aspire, Spec Kit, and stack removal scripts. **Basic template** ([csharp-oss-template](https://github.com/markheydon/csharp-oss-template)): lighter Dev Container for quick experiments.
+**Basic template:** lightweight Dev Container for quick experiments. For Aspire, Spec Kit, and stack removal scripts, use [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full).
 
 Complete after **Use this template** (or cloning).
 
@@ -48,76 +48,27 @@ Define this when you grow beyond the README. The template does not prescribe a p
 | `.agents/skills/` | [Agent Skills](https://agentskills.io/specification)-format skills (`SKILL.md` per folder) |
 | `.cursor/settings.json` | Enables official **dotnet-agent-skills** Cursor plugins (unpinned) |
 | `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions |
-<!-- BEGIN STACK:SPECKIT -->
-| Spec Kit commands | `do-implement`, `do-analyse-after-tasks`, and `do-converge-after-implement` under `.cursor/commands/` |
-<!-- END STACK:SPECKIT -->
 
-<!-- BEGIN STACK:SPECKIT -->
-Run `specify init` when you want Spec Kit assets (`.specify/`, `.cursor/skills/speckit-*`, `specs/`). The template does not vendor those files.
-
-<!-- END STACK:SPECKIT -->
-<!-- BEGIN STACK:ASPIRE -->
-The same [`.cursor/settings.json`](.cursor/settings.json) enables **aspire-skills/aspire** on the full template.
-<!-- END STACK:ASPIRE -->
 Keep `AGENTS.md` aligned with how you actually work. Add skills under `.agents/skills/` when you repeat a workflow.
 
 ## 4. Dev Container and Codespaces
 
 The default Dev Container targets .NET 10 and agent-oriented tooling pre-installed.
-<!-- BEGIN STACK:ASPIRE -->
-The full template adds **Aspire** (CLI, Docker-in-Docker, Azure CLI).
-<!-- END STACK:ASPIRE -->
-<!-- BEGIN STACK:SPECKIT -->
-The full template adds **Spec Kit** (`spec-kit` devcontainer feature).
-<!-- END STACK:SPECKIT -->
 Open the repo in **GitHub Codespaces** or **Dev Containers**, then run build/test from [AGENTS.md](AGENTS.md).
 
 | Feature | Purpose |
 |---------|---------|
-<!-- BEGIN STACK:ASPIRE -->
-| `aspire-cli` | Aspire CLI in `~/.aspire` ([markheydon/devcontainer-features](https://github.com/markheydon/devcontainer-features)) |
-| `docker-in-docker` | Containers for Aspire AppHost |
-| `azure-cli` | Optional Azure deploy and `az login` in the container |
-<!-- END STACK:ASPIRE -->
-<!-- BEGIN STACK:SPECKIT -->
-| `spec-kit` | Specify CLI and Python tooling for Spec Kit |
-<!-- END STACK:SPECKIT -->
 | `dev-agent-tools` | `rg`, `fd`, `jq`, and similar CLI defaults for agents ([replaces legacy `copilot-likes`](https://github.com/markheydon/devcontainer-features)) |
 | `github-cli`, `cursor-cli` | GitHub and Cursor CLI |
 
-Extensions: `ms-dotnettools.csdevkit`.
-<!-- BEGIN STACK:ASPIRE -->
-Also `microsoft-aspire.aspire-vscode`. `postStartCommand`: `aspire certs trust --non-interactive`.
-<!-- END STACK:ASPIRE -->
+Extensions: `ms-dotnettools.csdevkit`. `postStartCommand`: `dotnet dev-certs https --trust`.
 
 **Feature lock file:** the first successful Dev Container build may create `.devcontainer/devcontainer-lock.json`. Commit it if you want pinned features and Dependabot `devcontainers` updates; otherwise add it to `.gitignore`.
 
 **HTTPS from a Dev Container on WSL:** certs are set up via `.devcontainer/setup-dotnet-dev-cert.sh`. For the Windows host, run `scripts/export-dev-cert-for-windows-host.sh` and import the cert. Output goes under `.local/` (gitignored).
 
-### Optional stack removal
+### Optional workflow removal
 
-Use the scripts on the **full** template. The same guidance is in [AGENTS.md](AGENTS.md).
-
-<!-- BEGIN STACK:ASPIRE -->
-#### Aspire
-
-```bash
-bash scripts/remove-aspire.sh
-```
-
-Commit, then run build/test.
-
-<!-- END STACK:ASPIRE -->
-<!-- BEGIN STACK:SPECKIT -->
-#### Spec Kit
-
-```bash
-bash scripts/remove-spec-kit.sh
-```
-
-Commit, then run build/test.
-
-<!-- END STACK:SPECKIT -->
 #### Em dash CI rule
 
 ```bash

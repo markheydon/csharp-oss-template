@@ -14,9 +14,6 @@
     },
     "dotnet-agent-skills/dotnet-data": {
       "enabled": true
-    },
-    "aspire-skills/aspire": {
-      "enabled": true
     }
   }
 }
