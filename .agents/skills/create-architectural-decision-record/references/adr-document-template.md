@@ -2,6 +2,8 @@
 
 Save under repository-root `adr/` as `adr-NNNN-[title-slug].md` (four-digit sequence). Do not save ADRs under `docs/`.
 
+Use only status values from [adr/README.md](../../../adr/README.md#status-field).
+
 ```markdown
 ---
 title: "ADR-NNNN: [Decision Title]"
@@ -17,7 +19,7 @@ superseded_by: ""
 
 ## Status
 
-**Proposed** | Accepted | Rejected | Superseded | Deprecated
+**Proposed** | **Accepted** | **Rejected** | **Superseded** | **Withdrawn** | **Deprecated**
 
 ## Context
 
