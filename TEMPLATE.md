@@ -1,5 +1,7 @@
 # Template setup checklist
 
+**Full template** ([csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full)): Aspire, Spec Kit, and stack removal scripts. **Basic template** ([csharp-oss-template](https://github.com/markheydon/csharp-oss-template)): lighter Dev Container for quick experiments.
+
 Complete after **Use this template** (or cloning).
 
 ## 1. Rename placeholders
@@ -42,29 +44,44 @@ Define this when you grow beyond the README. The template does not prescribe a p
 
 | Path | Purpose |
 |------|---------|
-| `AGENTS.md` | Operating rules for coding agents (includes optional-stack removal checklists) |
+| `AGENTS.md` | Operating rules for coding agents |
 | `.agents/skills/` | [Agent Skills](https://agentskills.io/specification)-format skills (`SKILL.md` per folder) |
-| `.cursor/settings.json` | Enables official **dotnet-agent-skills** and **aspire-skills** Cursor plugins (unpinned) |
-| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions and Spec Kit workflow commands |
+| `.cursor/settings.json` | Enables official **dotnet-agent-skills** Cursor plugins (unpinned) |
+| `.cursor/rules/`, `.cursor/commands/` | Cursor-only conventions |
+<!-- BEGIN STACK:SPECKIT -->
+| Spec Kit commands | `do-implement`, `do-analyse-after-tasks`, and `do-converge-after-implement` under `.cursor/commands/` |
+<!-- END STACK:SPECKIT -->
 
+<!-- BEGIN STACK:SPECKIT -->
 Run `specify init` when you want Spec Kit assets (`.specify/`, `.cursor/skills/speckit-*`, `specs/`). The template does not vendor those files.
 
+<!-- END STACK:SPECKIT -->
+<!-- BEGIN STACK:ASPIRE -->
+The same [`.cursor/settings.json`](.cursor/settings.json) enables **aspire-skills/aspire** on the full template.
+<!-- END STACK:ASPIRE -->
 Keep `AGENTS.md` aligned with how you actually work. Add skills under `.agents/skills/` when you repeat a workflow.
 
 ## 4. Dev Container and Codespaces
 
-The default Dev Container targets .NET 10 with **Aspire**, **Spec Kit**, and agent-oriented tooling pre-installed. Open the repo in **GitHub Codespaces** or **Dev Containers**, then run build/test from [AGENTS.md](AGENTS.md).
+The default Dev Container targets .NET 10 and agent-oriented tooling pre-installed<!-- BEGIN STACK:ASPIRE --> (full template: **Aspire** CLI, Docker-in-Docker, Azure CLI)<!-- END STACK:ASPIRE --><!-- BEGIN STACK:SPECKIT --> (full template: **Spec Kit** via the `spec-kit` feature)<!-- END STACK:SPECKIT -->. Open the repo in **GitHub Codespaces** or **Dev Containers**, then run build/test from [AGENTS.md](AGENTS.md).
 
 | Feature | Purpose |
 |---------|---------|
+<!-- BEGIN STACK:ASPIRE -->
 | `aspire-cli` | Aspire CLI in `~/.aspire` ([markheydon/devcontainer-features](https://github.com/markheydon/devcontainer-features)) |
 | `docker-in-docker` | Containers for Aspire AppHost |
 | `azure-cli` | Optional Azure deploy and `az login` in the container |
+<!-- END STACK:ASPIRE -->
+<!-- BEGIN STACK:SPECKIT -->
 | `spec-kit` | Specify CLI and Python tooling for Spec Kit |
+<!-- END STACK:SPECKIT -->
 | `dev-agent-tools` | `rg`, `fd`, `jq`, and similar CLI defaults for agents ([replaces legacy `copilot-likes`](https://github.com/markheydon/devcontainer-features)) |
 | `github-cli`, `cursor-cli` | GitHub and Cursor CLI |
 
-Extensions: `ms-dotnettools.csdevkit`, `microsoft-aspire.aspire-vscode`. `postStartCommand`: `aspire certs trust --non-interactive`.
+Extensions: `ms-dotnettools.csdevkit`.
+<!-- BEGIN STACK:ASPIRE -->
+Also `microsoft-aspire.aspire-vscode`. `postStartCommand`: `aspire certs trust --non-interactive`.
+<!-- END STACK:ASPIRE -->
 
 **Feature lock file:** the first successful Dev Container build may create `.devcontainer/devcontainer-lock.json`. Commit it if you want pinned features and Dependabot `devcontainers` updates; otherwise add it to `.gitignore`.
 
@@ -72,31 +89,33 @@ Extensions: `ms-dotnettools.csdevkit`, `microsoft-aspire.aspire-vscode`. `postSt
 
 ### Optional stack removal
 
-Aspire and Spec Kit are included so you can **delete** what you do not need. Complete every item on one checklist only. The same lists are in [AGENTS.md](AGENTS.md).
+Use the scripts on the **full** template. The same guidance is in [AGENTS.md](AGENTS.md).
 
-#### Not using Aspire
+<!-- BEGIN STACK:ASPIRE -->
+#### Aspire
 
-Docker-in-Docker and Azure CLI are here for AppHost containers and Azure deploy; remove them with Aspire.
+```bash
+bash scripts/remove-aspire.sh
+```
 
-- [ ] Remove features `aspire-cli`, `docker-in-docker`, and `azure-cli` from `.devcontainer/devcontainer.json`
-- [ ] Set `postStartCommand` to `dotnet dev-certs https --trust`
-- [ ] Remove VS Code extension `microsoft-aspire.aspire-vscode`
-- [ ] Lower `hostRequirements` to 2 CPUs, 8 GB RAM, 16 GB storage
-- [ ] Remove `aspire-skills/aspire` from `.cursor/settings.json`
-- [ ] Delete `.cursor/rules/apphost.mdc`
-- [ ] Remove Aspire / AppHost paragraphs and routes from `AGENTS.md`, `.cursor/rules/skills-location.mdc`, `.cursor/rules/csharp.mdc`, and `.cursor/rules/testing.mdc`
-- [ ] Leave `**/aspire.config.json` in `.gitignore` (harmless if unused)
+Commit, then run build/test.
 
-#### Not using Spec Kit
+<!-- END STACK:ASPIRE -->
+<!-- BEGIN STACK:SPECKIT -->
+#### Spec Kit
 
-- [ ] Remove feature `spec-kit` from `.devcontainer/devcontainer.json`
-- [ ] Delete `.cursor/commands/do-analyse-after-tasks.md`, `do-implement.md`, and `do-converge-after-implement.md`
-- [ ] Remove Spec Kit sections and `specs/**` routing from `AGENTS.md` and `.cursor/rules/skills-location.mdc`
-- [ ] If `specify init` already ran, also delete `.specify/`, `.cursor/skills/speckit-*`, and `specs/`
+```bash
+bash scripts/remove-spec-kit.sh
+```
 
-#### Not using the em dash CI rule
+Commit, then run build/test.
 
-- [ ] Delete `.github/workflows/no-em-dash.yml`
+<!-- END STACK:SPECKIT -->
+#### Em dash CI rule
+
+```bash
+bash scripts/remove-no-em-dash-ci.sh
+```
 
 ## 5. Using as a private repository
 
