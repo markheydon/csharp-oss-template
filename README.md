@@ -1,6 +1,8 @@
-# C# OSS project template
+# C# OSS project template (full)
 
-GitHub template for **Mark Heydon**-style open source .NET repositories: governance markdown, agent skills and rules, CI, optional GitHub Releases on tags, Dev Containers / Codespaces, and xUnit v3 tests. Works for apps, tools, and general OSS code; use a dedicated library or API-client template when NuGet is the primary deliverable.
+GitHub template for **Mark Heydon**-style open source .NET repositories: governance markdown, agent skills and rules, CI, optional GitHub Releases on tags, Dev Containers / Codespaces, **Aspire**, **Spec Kit**, and xUnit v3 tests. Works for apps, tools, and general OSS code; use a dedicated library or API-client template when NuGet is the primary deliverable.
+
+**Need a lighter scaffold?** Use the [basic template](https://github.com/markheydon/csharp-oss-template) (no Aspire or Spec Kit). You can slim this repo with `bash scripts/remove-aspire.sh` and `bash scripts/remove-spec-kit.sh`.
 
 **Using this template:** click **Use this template** on GitHub, then follow [TEMPLATE.md](TEMPLATE.md).
 
@@ -24,6 +26,7 @@ dotnet test Repo.slnx -c Release --no-build
 | `.agents/skills/` | Agent Skills (`SKILL.md` per folder) |
 | `.cursor/rules/`, `.cursor/commands/` | Optional Cursor-specific rules and commands |
 | `.devcontainer/` | Dev Container for local VS Code / GitHub Codespaces |
+| `scripts/remove-*.sh` | Optional-stack removal (Aspire, Spec Kit, em-dash CI) |
 | `plan/` | Release and PR policy |
 | `adr/` | Architectural decision records |
 
