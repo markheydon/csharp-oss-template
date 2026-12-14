@@ -4,6 +4,8 @@ Template maintenance for Aspire/Spec Kit and sync to the basic repo happens on [
 
 Read [GOALS.md](GOALS.md), [SCOPE.md](SCOPE.md), [CONVENTIONS.md](CONVENTIONS.md), and [VERSIONING.md](VERSIONING.md).
 
+**Downstream product repos** aligning with template governance: [plan/TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md) and the [sync-from-oss-template](.cursor/commands/sync-from-oss-template.md) command (upstream: [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) `main`).
+
 ## Development
 
 ```bash

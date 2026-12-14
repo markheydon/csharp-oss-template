@@ -41,7 +41,7 @@ Complete [`.github/pull_request_template.md`](../.github/PULL_REQUEST_TEMPLATE.m
 
 `size/*` is optional.
 
-Dependabot PRs: `type/chore`, `priority/medium`, `status/todo` (see [dependabot.yml](../.github/dependabot.yml)).
+Dependabot PRs: label per [dependabot.yml](../.github/dependabot.yml) and [update-dependabot](../.cursor/commands/update-dependabot.md) (typically `dependencies` when `type/chore` is not on the GitHub repo). Apply `type/*`, `priority/*`, and `status/*` manually when your label set uses the prefixed taxonomy.
 
 ---
 

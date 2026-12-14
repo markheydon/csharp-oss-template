@@ -2,8 +2,8 @@
 
 # Conventions
 
-**Project:** Acme.Project
-**Last updated:** (date)
+**Project:** Acme.Project (sample name; rename when forking)
+**Last updated:** 2026-12-14
 
 When in doubt, follow this file. Significant architecture changes need an ADR.
 
@@ -17,6 +17,10 @@ src/
 
 tests/
 └── Acme.Project.Tests/
+
+docs/                       # optional depth (product, integrator, or contributor)
+plan/                       # PR policy, releases, template upstream manifest
+scripts/                    # verify-no-em-dash, cert export; optional scaffolding (see scripts/README.md)
 ```
 
 Add folders (`samples/`, `docs/`, Blazor projects, etc.) as the product grows. Update this section when layout changes.

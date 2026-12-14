@@ -38,6 +38,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | --- | --- |
 | `create-architectural-decision-record` | Creating or major-updating an ADR |
 | `project-documentation` | Diátaxis and project-aware docs (README, `docs/`, placement) |
+| `update-dependencies` | Updating dependency versions while respecting pinned SDK/TFM and framework-aligned release trains |
 | `code-review` | PR or branch review before merge (see `.cursor/commands/loop-code-review.md`) |
 | `implementation-guardrails` | Non-trivial implementation, refactors, analyzer/build fixes, EF migrations, new abstractions - root-cause and proportionality discipline |
 | `dotnet-inspect` | Evidence-first .NET package and API investigation |
@@ -49,7 +50,7 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 | Implementation / architecture | `implementation-guardrails` + ADRs | `csharp-refactoring`, `csharp-expert`, `msbuild` for mechanical or build-specific work |
 | Pre-merge review | `code-review` | - |
 | Tests | `CONVENTIONS.md`, `.cursor/rules/testing.mdc` | `run-tests`, `platform-detection`, `code-testing`, `test-gap-analysis`; not `writing-mstest-tests` |
-| NuGet / CPM | Explicit user approval in this file | `convert-to-cpm` when maintaining `Directory.Packages.props` |
+| NuGet / CPM | Explicit user approval in this file for add/remove packages; version bumps follow `update-dependencies` | `convert-to-cpm` for CPM structure only |
 | EF Core | ADRs + conventions | `optimizing-ef-core-queries` |
 
 ### Curated plugin routing
@@ -70,14 +71,15 @@ UK English in documentation, comments, and user-facing text. Do not use the em d
 Do not add or remove NuGet packages unless the user has explicitly instructed that work. When implementation **does** introduce packages, or when you are explicitly maintaining central versions:
 
 - Add package versions only in `Directory.Packages.props`.
-- Pin each newly introduced package at the **latest stable version** available when it is added.
-- Before finishing dependency-related work, run `dotnet package list --outdated`, upgrade where appropriate, then run the full test suite after version changes.
+- Pin each newly introduced package at the **latest stable version** available when it is added, using the [`update-dependencies`](.agents/skills/update-dependencies/SKILL.md) skill for train-aware version selection (do not treat `dotnet package list --outdated` alone as sufficient; it reports feed-wide latest including incompatible trains).
+- After version changes, run the full test suite and the pull request verification commands in this file.
 
 ## Task Routing
 
 - **Code** (`src/`, `tests/`): `CONVENTIONS.md` and path-scoped rules in `.cursor/rules/`.
 - **Documentation** (`**/*.md` except `adr/`): `project-documentation` skill.
 - **ADRs** (`adr/*.md`): ADR skill only.
+- **Template governance sync** (downstream forks only): [sync-from-oss-template.md](.cursor/commands/sync-from-oss-template.md) when aligning with [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) `main`.
 
 ## Not allowed without explicit instruction
 
@@ -106,14 +108,16 @@ All agent-authored pull requests require human review before merge.
 
 | Template | Repository |
 | --- | --- |
-| Basic (this scaffold) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
+| Basic (minimal Dev Container; this repo) | [csharp-oss-template](https://github.com/markheydon/csharp-oss-template) |
 | Full (Aspire, Spec Kit, stack removal scripts) | [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) |
 
-## Optional workflow removal
+## Optional workflow (template scaffolding)
+
+This **basic** template ships only [`scripts/remove-no-em-dash-ci.sh`](scripts/remove-no-em-dash-ci.sh) as optional scaffolding. The full template's Aspire and Spec Kit remove scripts live on [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) for maintainers and forks that start from the full scaffold.
+
+**In a downstream product repo:** if you do not want the em-dash CI guard, run the script once, then delete `scripts/remove-no-em-dash-ci.sh` and trim doc references. See [`scripts/README.md`](scripts/README.md).
 
 ### Em dash CI rule
-
-Run:
 
 ```bash
 bash scripts/remove-no-em-dash-ci.sh

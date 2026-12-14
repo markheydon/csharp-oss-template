@@ -18,13 +18,13 @@ updates:
         update-types:
           - version-update:semver-major
     groups:
-      tests:
+      test-packages:
         patterns:
           - xunit*
+          - NSubstitute*
+          - coverlet*
           - Microsoft.NET.Test.Sdk
           - Microsoft.Testing.*
-          - coverlet*
-          - NSubstitute*
         update-types:
           - minor
           - patch
@@ -38,12 +38,6 @@ updates:
         patterns:
           - "*Analyzers*"
           - Microsoft.CodeAnalysis.*
-        update-types:
-          - minor
-          - patch
-      other:
-        patterns:
-          - "*"
         update-types:
           - minor
           - patch

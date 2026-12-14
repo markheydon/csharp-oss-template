@@ -92,7 +92,7 @@ PR titles use `[Type] <imperative summary> (#issue)` when a tracking issue exist
 | `chore_request.yml` | `type/chore` | `status/todo` | `priority/medium` |
 | `bug_report.yml` | `type/bug` | `status/todo` | `priority/medium` |
 
-Dependabot PRs receive `type/chore`, `status/todo`, and `priority/medium` via [`.github/dependabot.yml`](../.github/dependabot.yml).
+Dependabot PRs receive the `dependencies` label (or `type/chore` only when that label exists on the GitHub repo; confirm with `gh label list`) via [`.github/dependabot.yml`](../.github/dependabot.yml). The [update-dependabot](../.cursor/commands/update-dependabot.md) command defines label selection; do not infer labels from this document alone.
 
 ---
 

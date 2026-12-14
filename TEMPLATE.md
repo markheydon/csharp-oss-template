@@ -1,6 +1,6 @@
 # Template setup checklist
 
-**Basic template:** lightweight Dev Container for quick experiments. For Aspire, Spec Kit, and stack removal scripts, use [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full).
+**Full template** ([csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full)): Aspire, Spec Kit, and stack removal scripts. **Basic template** ([csharp-oss-template](https://github.com/markheydon/csharp-oss-template)): lighter Dev Container for quick experiments (`postStartCommand`: `dotnet dev-certs https --trust`).
 
 Complete after **Use this template** (or cloning).
 
@@ -18,7 +18,7 @@ Search the repository for **`Acme.Project`** and replace with your project name 
 | `tests/Acme.Project.Tests/` | Rename folder, `.csproj`, and project reference |
 | `RootNamespace` | Set in `.csproj` if different from assembly name |
 | `README.md` | Product title, badges, links |
-| `GOALS.md`, `SCOPE.md` | Real goals and boundaries |
+| `GOALS.md`, `SCOPE.md` | Replace template-maintainer content with product goals and scope |
 | `.github/ISSUE_TEMPLATE/config.yml` | Contact links to your repo (`SUPPORT.md`, discussions, security policy) |
 | `SUPPORT.md`, `SECURITY.md` | Your support routing and disclosure contact |
 | `plan/PULL_REQUEST_POLICY.md` | Assignee and examples if they should not point at `markheydon` |
@@ -70,6 +70,8 @@ Extensions: `ms-dotnettools.csdevkit`. `postStartCommand`: `dotnet dev-certs htt
 ### Optional workflow removal
 
 #### Em dash CI rule
+
+See [scripts/README.md](scripts/README.md). In a product repo, delete the script after use and trim doc references.
 
 ```bash
 bash scripts/remove-no-em-dash-ci.sh

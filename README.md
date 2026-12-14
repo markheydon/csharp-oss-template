@@ -23,11 +23,13 @@ dotnet test Repo.slnx -c Release --no-build
 |------|---------|
 | `GOALS.md`, `SCOPE.md`, `CONVENTIONS.md` | Product and coding context for humans and agents |
 | `AGENTS.md` | Operating rules for coding agents |
-| `.agents/skills/` | Agent Skills (`SKILL.md` per folder) |
-| `.cursor/rules/`, `.cursor/commands/` | Optional Cursor-specific rules and commands |
+| `.agents/skills/` | Agent Skills (`SKILL.md` per folder), including `update-dependencies` for train-aware version bumps |
+| `.cursor/rules/`, `.cursor/commands/` | Cursor rules and commands (`update-dependabot`, `sync-from-oss-template` for downstream alignment) |
 | `.devcontainer/` | Dev Container for local VS Code / GitHub Codespaces |
-| `plan/` | Release and PR policy |
+| `scripts/` | Long-lived checks and Dev Container helpers; optional scaffolding (see [scripts/README.md](scripts/README.md)) |
+| `plan/` | Release and PR policy; [TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md) for downstream governance sync |
 | `adr/` | Architectural decision records |
+| `CONTRIBUTING.md` | Contributor verification commands and links to governance |
 
 Private repositories can use the same layout; see [TEMPLATE.md](TEMPLATE.md) (section 5).
 
