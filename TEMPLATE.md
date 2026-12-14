@@ -1,6 +1,6 @@
 # Template setup checklist
 
-**Basic template:** lightweight Dev Container for quick experiments. For Aspire, Spec Kit, and stack removal scripts, use [csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full).
+**Full template** ([csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full)): Aspire, Spec Kit, and stack removal scripts. **Basic template** ([csharp-oss-template](https://github.com/markheydon/csharp-oss-template)): lighter Dev Container for quick experiments (`postStartCommand`: `dotnet dev-certs https --trust`).
 
 Complete after **Use this template** (or cloning).
 

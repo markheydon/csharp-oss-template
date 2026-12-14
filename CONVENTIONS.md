@@ -17,6 +17,8 @@ src/
 
 tests/
 └── Acme.Project.Tests/
+
+docs/                       # optional contributor depth
 ```
 
 Add folders (`samples/`, `docs/`, Blazor projects, etc.) as the product grows. Update this section when layout changes.

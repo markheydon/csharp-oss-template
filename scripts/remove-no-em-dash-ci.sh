@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# Template scaffolding only: drop em-dash CI workflow if unwanted. Delete this script from product repos after use; see scripts/README.md.
 set -euo pipefail
 
 dry_run=false

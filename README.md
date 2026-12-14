@@ -23,9 +23,11 @@ dotnet test Repo.slnx -c Release --no-build
 |------|---------|
 | `GOALS.md`, `SCOPE.md`, `CONVENTIONS.md` | Product and coding context for humans and agents |
 | `AGENTS.md` | Operating rules for coding agents |
-| `.agents/skills/` | Agent Skills (`SKILL.md` per folder) |
-| `.cursor/rules/`, `.cursor/commands/` | Optional Cursor-specific rules and commands |
+| `.agents/skills/` | Agent Skills (`SKILL.md` per folder), including `update-dependencies` for train-aware version bumps |
+| `.cursor/rules/`, `.cursor/commands/` | Cursor rules and commands (`update-dependabot`, `sync-from-oss-template` for downstream alignment) |
 | `.devcontainer/` | Dev Container for local VS Code / GitHub Codespaces |
+| `scripts/remove-no-em-dash-ci.sh` | **Template scaffolding only** - delete after use if unwanted (see [scripts/README.md](scripts/README.md)) |
+| `scripts/verify-no-em-dash.sh` | Long-lived documentation style check |
 | `plan/` | Release and PR policy |
 | `adr/` | Architectural decision records |
 

@@ -13,6 +13,7 @@ Project-authored agent skills live in `.agents/skills/`. Cursor plugin skills lo
 | --- | --- | --- |
 | `src/**/*.cs` | [csharp.mdc](csharp.mdc) | `implementation-guardrails`, `csharp-refactoring`, `dotnet-inspect`, `msbuild`, plugin skills per table in rule |
 | `tests/**/*.cs` | [testing.mdc](testing.mdc) | `run-tests`, `code-testing`, `platform-detection` |
+| `Directory.Packages.props`, `global.json` | (dependency version maintenance) | `update-dependencies` |
 | `**/*.md` (except `adr/`) | [markdown.mdc](markdown.mdc) | `project-documentation` |
 | `adr/*.md` | [adr.mdc](adr.mdc) | `create-architectural-decision-record` |
 
