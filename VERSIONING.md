@@ -1,7 +1,7 @@
 # Versioning Policy
 
-**Project:** Acme.Project
-**Last updated:** (date)
+**Project:** Acme.Project (rename after forking; see [TEMPLATE.md](TEMPLATE.md))
+**Last updated:** 2026-12-14
 
 ---
 

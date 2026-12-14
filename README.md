@@ -26,10 +26,10 @@ dotnet test Repo.slnx -c Release --no-build
 | `.agents/skills/` | Agent Skills (`SKILL.md` per folder), including `update-dependencies` for train-aware version bumps |
 | `.cursor/rules/`, `.cursor/commands/` | Cursor rules and commands (`update-dependabot`, `sync-from-oss-template` for downstream alignment) |
 | `.devcontainer/` | Dev Container for local VS Code / GitHub Codespaces |
-| `scripts/remove-no-em-dash-ci.sh` | **Template scaffolding only** - delete after use if unwanted (see [scripts/README.md](scripts/README.md)) |
-| `scripts/verify-no-em-dash.sh` | Long-lived documentation style check |
-| `plan/` | Release and PR policy |
+| `scripts/` | Long-lived checks and Dev Container helpers; optional scaffolding (see [scripts/README.md](scripts/README.md)) |
+| `plan/` | Release and PR policy; [TEMPLATE_UPSTREAM.md](plan/TEMPLATE_UPSTREAM.md) for downstream governance sync |
 | `adr/` | Architectural decision records |
+| `CONTRIBUTING.md` | Contributor verification commands and links to governance |
 
 Private repositories can use the same layout; see [TEMPLATE.md](TEMPLATE.md) (section 5).
 

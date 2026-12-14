@@ -1,6 +1,6 @@
 # Upstream sync manifest (full template)
 
-Canonical source for downstream alignment: [markheydon/csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) branch **`main`**.
+Canonical source for downstream alignment: [markheydon/csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full) branch **`main`**. This basic template repository carries the same manifest so forks can align without hunting the full repo; maintainers update it on the full template and sync into [csharp-oss-template](https://github.com/markheydon/csharp-oss-template).
 
 Use [`.cursor/commands/sync-from-oss-template.md`](../.cursor/commands/sync-from-oss-template.md) in a product repo to apply this manifest. Maintainer-only basic variant generation: [plan/TEMPLATE_SYNC.md on csharp-oss-template-full](https://github.com/markheydon/csharp-oss-template-full/blob/main/plan/TEMPLATE_SYNC.md).
 
